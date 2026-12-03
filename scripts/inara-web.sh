@@ -5,7 +5,7 @@ set -euo pipefail
 REPO_DIR="${REPO_DIR:-${HOME}/apps/inara-web}"
 COMPOSE_FILE="${COMPOSE_FILE:-docker-compose.yml}"
 TARGET_BRANCH="develop"
-TARGET_ENV_FILE="/home/deployer/apps/environment/frontend/deploy_dev.env"
+TARGET_ENV_FILE="/home/deployer/apps/environment/inara-web/deploy_dev.env"
 TARGET_FILE="${COMPOSE_FILE}"
 
 # --- Help Message ---
@@ -17,7 +17,7 @@ Options:
   -b, --branch    Target git branch (default: develop)
   -f, --file      Compose file path or name (default: docker-compose.yml)
   -e, --env       Path to env file, must define DOMAIN
-                  (default: /home/deployer/apps/environment/frontend/deploy_dev.env)
+                  (default: /home/deployer/apps/environment/inara-web/deploy_dev.env)
   -d, --dir       Repository directory (default: \$HOME/apps/inara-web)
   -h, --help      Show this help message
 EOF
@@ -108,5 +108,5 @@ echo "=========================================="
 
 ## HOW TO USE:
 # ~/apps/inara-web/scripts/inara-web.sh
-# ~/apps/inara-web/scripts/inara-web.sh --branch main --env /home/deployer/apps/environment/frontend/deploy_prod.env
+# ~/apps/inara-web/scripts/inara-web.sh --branch main --env /home/deployer/apps/environment/inara-web/deploy_prod.env
 # Optional shortcut:  ln -s ~/apps/inara-web/scripts/inara-web.sh ~/apps/inara-web.sh

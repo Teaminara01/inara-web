@@ -49,15 +49,15 @@ The VPS runs Traefik on the external `setups_proxy` network, with the `websecure
 git clone git@github.com:Teaminara01/inara-web.git ~/apps/inara-web
 
 # 2. Create the deploy env file (DOMAIN = hostname Traefik routes to the site)
-mkdir -p /home/deployer/apps/environment/frontend
-echo "DOMAIN=inara.187.127.189.58.nip.io" > /home/deployer/apps/environment/frontend/deploy_dev.env
+mkdir -p /home/deployer/apps/environment/inara-web
+echo "DOMAIN=inara.187.127.189.58.nip.io" > /home/deployer/apps/environment/inara-web/deploy_dev.env
 ```
 
 **Each deploy** (`scripts/inara-web.sh` pulls the branch, rebuilds, restarts):
 
 ```bash
 ~/apps/inara-web/scripts/inara-web.sh                      # develop + deploy_dev.env
-~/apps/inara-web/scripts/inara-web.sh -b main -e /home/deployer/apps/environment/frontend/deploy_prod.env
+~/apps/inara-web/scripts/inara-web.sh -b main -e /home/deployer/apps/environment/inara-web/deploy_prod.env
 ~/apps/inara-web/scripts/inara-web.sh -h                   # all flags (-b branch, -e env, -f compose file, -d repo dir)
 
 # optional shortcut next to your other app scripts
