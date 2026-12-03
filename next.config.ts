@@ -1,6 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // Emits .next/standalone (minimal server.js + traced deps) for the Docker image.
+  output: "standalone",
   experimental: {
     agentFeedback: true,
   },

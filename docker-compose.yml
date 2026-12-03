@@ -1,0 +1,33 @@
+services:
+  inara-web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        # Inlined at build time (canonical URLs, Open Graph, sitemap.xml, robots.txt)
+        NEXT_PUBLIC_SITE_URL: https://${DOMAIN:-inara.187.127.189.58.nip.io}
+    container_name: inara-web-dev
+    restart: unless-stopped
+    networks:
+      - setups_proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=setups_proxy"
+      # HTTPS Router: host comes from DOMAIN in the --env-file passed by scripts/frontend-deploy.sh
+      - "traefik.http.routers.inara-web.rule=Host(`${DOMAIN:-inara.187.127.189.58.nip.io}`)"
+      - "traefik.http.routers.inara-web.entrypoints=websecure"
+      - "traefik.http.routers.inara-web.tls=true"
+      - "traefik.http.routers.inara-web.tls.certresolver=myresolver"
+      # Target Container Port
+      - "traefik.http.services.inara-web.loadbalancer.server.port=3000"
+    healthcheck:
+      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:3000/ || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+
+networks:
+  # Traefik ingress network created by vps-setups
+  setups_proxy:
+    external: true
