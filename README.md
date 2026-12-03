@@ -46,19 +46,22 @@ The VPS runs Traefik on the external `setups_proxy` network, with the `websecure
 
 ```bash
 # 1. Add a read-only GitHub deploy key for this repo, then clone it
-git clone git@github.com:Teaminara01/inara-web.git /home/deployer/apps/inara-web
+git clone git@github.com:Teaminara01/inara-web.git ~/apps/inara-web
 
 # 2. Create the deploy env file (DOMAIN = hostname Traefik routes to the site)
 mkdir -p /home/deployer/apps/environment/frontend
 echo "DOMAIN=inara.187.127.189.58.nip.io" > /home/deployer/apps/environment/frontend/deploy_dev.env
 ```
 
-**Each deploy:**
+**Each deploy** (`scripts/inara-web.sh` pulls the branch, rebuilds, restarts):
 
 ```bash
-cd /home/deployer/apps/inara-web
-./scripts/frontend-deploy.sh                 # pulls develop, builds, restarts
-BRANCH=main ENV_FILE=/path/to/prod.env ./scripts/frontend-deploy.sh
+~/apps/inara-web/scripts/inara-web.sh                      # develop + deploy_dev.env
+~/apps/inara-web/scripts/inara-web.sh -b main -e /home/deployer/apps/environment/frontend/deploy_prod.env
+~/apps/inara-web/scripts/inara-web.sh -h                   # all flags (-b branch, -e env, -f compose file, -d repo dir)
+
+# optional shortcut next to your other app scripts
+ln -s ~/apps/inara-web/scripts/inara-web.sh ~/apps/inara-web.sh
 ```
 
 `NEXT_PUBLIC_SITE_URL` is baked in at build time as `https://$DOMAIN`, so changing `DOMAIN` requires a rebuild. The deploy script always rebuilds.
