@@ -1,0 +1,30 @@
+# deps & build output (rebuilt inside the image)
+node_modules
+.next
+out
+build
+coverage
+*.tsbuildinfo
+
+# VCS, tooling, docs and reference material not needed in the image
+.git
+.github
+.claude
+.vscode
+content-info
+PR-Descriptions
+*.md
+!README.md
+
+# env files (secrets never go into the image)
+.env*
+!.env.example
+
+# docker
+Dockerfile*
+docker-compose*
+.dockerignore
+
+# misc
+.DS_Store
+npm-debug.log*
